@@ -1,4 +1,7 @@
-# Stealth Game Enemy Vision & Cover Simulator (ES205 Linear Algebra)
+# Stealth Game Vision: Implemented Linear Algebra (ES205)
+
+**Live Interactive Demo (Vercel):** https://stealth-game-vision.vercel.app  
+**GitHub Repository:** https://github.com/riyan-developerr/stealth-game-vision-implemented-linear-algebr
 
 An interactive 2D stealth-game detection simulator built for an undergraduate **Linear Algebra (ES205)** course project. It demonstrates how game engines combine **2D orthogonal rotation matrices**, **dot products & unit vectors**, and **orthogonal projection** to compute enemy line-of-sight visibility and cover occlusion in real time.
 
