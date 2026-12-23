@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ES205 Linear Algebra — Stealth Game Vision &amp; Cover Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 1. Top Dynamic Status Banner -->
+    <header id="status-banner" class="status-banner status-hidden" role="status" aria-live="polite">
+      <span id="banner-text">STATUS: HIDDEN (Blocked by P1)</span>
+    </header>
+
+    <!-- 2. Verdict Checklist Strip -->
+    <div id="checklist-bar" class="checklist-bar" aria-live="polite">
+      In range: YES &nbsp;|&nbsp; In cone: YES &nbsp;|&nbsp; Blocked: YES (P1) &nbsp;&rarr;&nbsp; HIDDEN
+    </div>
+
+    <!-- 3. Main Two-Column Workspace -->
+    <main class="workspace">
+      <!-- Left Column: Expanded [-8, 8] Interactive 2D Room -->
+      <section class="map-column">
+        <div class="map-header">
+          <h1>2D Stealth Room <span class="subtitle">(Guard fixed at Origin)</span></h1>
+          <span class="coord-badge">Range: [-8, 8] &times; [-8, 8]</span>
+        </div>
+
+        <div class="canvas-wrapper">
+          <canvas id="stealth-canvas" aria-label="Interactive 2D stealth room"></canvas>
+        </div>
+
+        <div id="notice-bar" class="notice-bar">
+          Drag Player, Pillar, or the white tip of arrow <em>f</em> directly on the map.
+        </div>
+      </section>
+
+      <!-- Right Column: Concept View Buttons, Math Panel & Presets -->
+      <section class="panel-column">
+        <!-- 4 Concept View Buttons -->
+        <nav class="view-tabs" aria-label="Linear Algebra Concept Views">
+          <button type="button" class="view-btn" data-view="rotation">1 Rotation</button>
+          <button type="button" class="view-btn" data-view="cone">2 Vision Cone</button>
+          <button type="button" class="view-btn" data-view="cover">3 Cover</button>
+          <button type="button" class="view-btn active" data-view="all">Show All</button>
+        </nav>
+
+        <!-- Live Linear Algebra Breakdown Card -->
+        <article id="math-card" class="math-card">
+          <h2 id="panel-title" class="panel-title">All Modules Summary</h2>
+          <p id="panel-explain" class="panel-explain">
+            All three modules run in order: Rotate Guard &rarr; Test Vision Cone &rarr; Project Pillar(s) for Cover.
+          </p>
+          <hr class="panel-divider" />
+          <pre id="panel-math" class="panel-math"></pre>
+        </article>
+
+        <!-- 3 Built-In Verification Presets -->
+        <div class="preset-row" aria-label="Verification Presets">
+          <button type="button" id="btn-preset1" class="preset-btn preset-hidden">Preset 1: Hidden</button>
+          <button type="button" id="btn-preset2" class="preset-btn preset-spotted">Preset 2: Spotted</button>
+          <button type="button" id="btn-preset3" class="preset-btn preset-outside">Preset 3: Outside Cone</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4. Bottom Control Bar (2 Sliders + Patrol + Multi-Pillar Controls) -->
+    <footer class="controls-footer">
+      <div class="sliders-row">
+        <label class="slider-group">
+          <span class="slider-label">Angle</span>
+          <input type="range" id="slider-angle" min="0" max="360" step="0.5" value="0" />
+          <output id="val-angle" class="slider-value">0.0&deg;</output>
+        </label>
+
+        <label class="slider-group">
+          <span id="label-radius" class="slider-label">Radius (P1)</span>
+          <input type="range" id="slider-radius" min="0.3" max="2.5" step="0.1" value="1.2" />
+          <output id="val-radius" class="slider-value">1.2</output>
+        </label>
+      </div>
+
+      <div class="actions-row">
+        <div class="action-buttons">
+          <button type="button" id="btn-patrol" class="action-btn btn-patrol">Play Patrol</button>
+          <button type="button" id="btn-add-pillar" class="action-btn btn-add">+ Add Pillar</button>
+          <button type="button" id="btn-remove-pillar" class="action-btn btn-remove">&minus; Remove Pillar</button>
+        </div>
+        <div id="pillar-status" class="pillar-status">
+          Pillars: 1/3 &nbsp;|&nbsp; Selected: P1 &nbsp;|&nbsp; Blocking: P1
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
